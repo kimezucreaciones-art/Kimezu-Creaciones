@@ -5,6 +5,7 @@ import { supabase } from '../services/supabase';
 import { Button } from '../components/Button';
 import { Camera, MapPin, Ticket, User as UserIcon, LogOut, Loader, Sparkles } from 'lucide-react';
 import { COLOMBIA_LOCATIONS } from '../utils/locations';
+import { isAdminEmail } from '../utils/admin';
 
 // Profile Data Interface matching the DB schema
 interface ProfileData {
@@ -342,8 +343,8 @@ export const Profile: React.FC = () => {
           <div className="lg:w-1/3">
             <div className="bg-kimezu-card/20 p-6 border border-kimezu-card sticky top-24">
 
-              {/* Admin Access Link (Only for kaieke37@gmail.com) */}
-              {user?.email === 'kaieke37@gmail.com' && (
+              {/* Admin Access Link (solo correos de utils/admin.ts) */}
+              {isAdminEmail(user?.email) && (
                 <div className="bg-kimezu-title text-white p-6 rounded-sm shadow-md mb-8">
                   <h3 className="font-bold mb-2 flex items-center gap-2">
                     <UserIcon size={18} /> Panel de Administrador

@@ -4,6 +4,7 @@ import { ShoppingBag, Search, User, Menu, X, Instagram, Facebook, Crown } from '
 import { NAV_ITEMS } from '../types';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { isAdminEmail } from '../utils/admin';
 
 // TikTok Icon Component since it's not always available in standard libraries
 const TikTokIcon = ({ size = 24, className = "" }) => (
@@ -135,7 +136,7 @@ export const Header: React.FC = () => {
             <div className="flex items-center justify-end w-1/3 space-x-4 md:space-x-6">
 
               {/* Admin Button (Only for Admin) */}
-              {user?.email === 'kaieke37@gmail.com' && (
+              {isAdminEmail(user?.email) && (
                 <Link
                   to="/admin"
                   className={`hidden md:block hover:text-kimezu-primary transition-colors ${textColorClass}`}
@@ -225,7 +226,7 @@ export const Header: React.FC = () => {
         </div>
 
         <div className="flex flex-col items-center justify-center flex-grow space-y-6 p-8">
-          {user?.email === 'kaieke37@gmail.com' && (
+          {isAdminEmail(user?.email) && (
             <Link
               to="/admin"
               className="text-kimezu-primary font-bold uppercase tracking-widest text-sm mb-4 border border-kimezu-primary px-4 py-2 hover:bg-kimezu-primary hover:text-white transition-colors"
