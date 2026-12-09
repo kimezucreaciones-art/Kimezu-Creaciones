@@ -3,15 +3,15 @@ import React, { useState } from 'react';
 const FAQ_DATA = [
   {
     question: "¿De qué están hechas las velas?",
-    answer: "Todas nuestras velas están hechas con cera de soja 100% natural, mechas de algodón sin plomo o madera, y aceites esenciales de primera calidad sin ftalatos."
+    answer: "Nuestras velas se vierten a mano en cera de molde, con pabilo encerado y fragancias frutales como mango y maracuyá. En la ficha de cada vela encuentras su peso, aroma y tipo de pabilo."
   },
   {
     question: "¿Cuánto tiempo duran las velas?",
-    answer: "Nuestras velas estándar de 200g tienen un tiempo de combustión aproximado de 40-50 horas. Recomendamos no dejarlas encendidas más de 4 horas seguidas."
+    answer: "Son velas decorativas: según su tamaño, duran encendidas entre unos 20 minutos y 1 hora aproximadamente (lo indicamos en la ficha de cada una). Nunca dejes una vela encendida sin supervisión ni al alcance de niños o mascotas."
   },
   {
     question: "¿Hacen envíos a todo el país?",
-    answer: "Sí, realizamos envíos a toda España peninsular e islas. El tiempo de entrega estándar es de 2-4 días laborables."
+    answer: "Sí, hacemos envíos dentro de Colombia. El costo y el tiempo de entrega dependen de tu ciudad; escríbenos por WhatsApp y te contamos."
   },
   {
     question: "¿Puedo devolver un producto?",

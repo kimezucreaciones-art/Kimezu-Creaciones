@@ -17,7 +17,7 @@ const EMPTY_PRODUCT: Product = {
   availableForBundle: true,
   specs: {
     burnTime: '',
-    wax: 'Soja 100% Natural',
+    wax: 'Cera de molde',
     wick: '',
     notes: '',
     weight: ''

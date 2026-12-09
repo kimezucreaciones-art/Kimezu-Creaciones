@@ -8,11 +8,11 @@ export const Marquee: React.FC<MarqueeProps> = ({ className = '' }) => {
   const items = [
     "ENVÍO GRATIS EN PEDIDOS SUPERIORES A $200.000",
     "HECHO A MANO CON AMOR",
-    "CERA DE SOJA 100% NATURAL",
+    "DISEÑOS ÚNICOS PARA REGALAR",
     "ESENCIAS PREMIUM",
     "ENVÍO GRATIS EN PEDIDOS SUPERIORES A $200.000",
     "HECHO A MANO CON AMOR",
-    "CERA DE SOJA 100% NATURAL",
+    "DISEÑOS ÚNICOS PARA REGALAR",
     "ESENCIAS PREMIUM",
   ];
 
