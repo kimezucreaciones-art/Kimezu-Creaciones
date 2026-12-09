@@ -2,7 +2,7 @@ import React from 'react';
 import { MessageCircle } from 'lucide-react';
 
 export const WhatsAppButton: React.FC = () => {
-  const phoneNumber = "573117107008"; // Kimezu Official WhatsApp
+  const phoneNumber = "573213905177"; // Kimezu Official WhatsApp
   const message = "Hola Kimezu! Estoy interesado en conocer más sobre sus velas.";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

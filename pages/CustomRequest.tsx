@@ -28,7 +28,7 @@ Ocasión: ${formData.occasion}
 Aroma Preferido: ${formData.scent}
 Detalles de la idea: ${formData.details}`;
 
-      const phoneNumber = "573117107008"; // Kimezu Official WhatsApp
+      const phoneNumber = "573213905177"; // Kimezu Official WhatsApp
       const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
       window.open(whatsappUrl, '_blank');
