@@ -22,6 +22,7 @@ import { AdminDashboard } from './pages/AdminDashboard';
 import { CartProvider } from './context/CartContext';
 import { ProductProvider } from './context/ProductContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { isAdminEmail } from './utils/admin';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -36,7 +37,7 @@ const AdminRoute: React.FC<{ children: React.ReactElement }> = ({ children }) =>
 
   if (loading) return null; // Or a spinner
 
-  if (!user || user.email !== 'kaieke37@gmail.com') {
+  if (!user || !isAdminEmail(user.email)) {
     return <Navigate to="/" replace />;
   }
 
