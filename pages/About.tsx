@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSeo } from '../utils/useSeo';
 import { Sparkles, Flame, Droplets, Heart, Leaf, Wind } from 'lucide-react';
 import { SectionSeparator } from '../components/SectionSeparator';
 import { Button } from '../components/Button';
@@ -6,6 +7,7 @@ import { Link } from 'react-router-dom';
 import { useProducts } from '../context/ProductContext';
 
 export const About: React.FC = () => {
+  useSeo({ title: 'Nuestra historia', description: 'Kimezu Creaciones hace a mano velas decorativas y detalles en Cartago, Valle: estética, aroma y simbolismo para regalar y decorar.', path: '/about' });
   const { getAssetUrl } = useProducts();
 
   return (

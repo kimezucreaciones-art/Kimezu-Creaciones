@@ -49,7 +49,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Inicio', path: '/' },
   { label: 'Tienda', path: '/shop' },
   { label: 'Combos', path: '/bundles' },
-  { label: 'Aromaterapia', path: '/aromatherapy' },
+  { label: 'Regalos', path: '/regalos' },
   { label: 'Personalizar', path: '/custom-request' },
 ];
 

@@ -7,9 +7,46 @@ import { ArrowRight, Star, Leaf, Sparkles, Gift, ShieldCheck, Flame, Heart } fro
 import { Link } from 'react-router-dom';
 import { formatCOP } from '../utils/currency';
 import { useProducts } from '../context/ProductContext'; // Import Context
+import { useSeo } from '../utils/useSeo';
+import { CIERRES, currentSeason } from '../utils/site';
+
+const SeasonHighlight: React.FC = () => {
+   const season = currentSeason();
+   if (!season) return null;
+   const data = {
+      navidad: { to: '/navidad', kicker: 'Navidad 2026', title: 'Regalos que huelen a Navidad', text: `Combos Amigo Secreto, Novena y Regalo Premium, empacados y listos para regalar. Pedidos en Cartago hasta el ${CIERRES.navidadCartago}`, cta: 'Ver combos de Navidad', bg: 'bg-[#8A2A2A]' },
+      'ano-nuevo': { to: '/ano-nuevo', kicker: 'Año Nuevo 2027', title: '¿Con qué color recibes el 2027?', text: `Velas de colores con el significado de cada deseo. Pedidos hasta el ${CIERRES.anoNuevo}`, cta: 'Elegir mi color', bg: 'bg-[#241A17]' },
+      'dia-madre': { to: '/dia-de-la-madre', kicker: 'Día de la Madre', title: 'Mamá merece algo hecho a mano', text: 'Entra a la lista de preventa y separa su regalo con precio especial.', cta: 'Quiero separarlo', bg: 'bg-kimezu-pink' },
+   }[season];
+   return (
+      <section className={`${data.bg} text-white`}>
+         <div className="container mx-auto px-4 md:px-8 py-8 md:py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+               <span className="text-[10px] font-bold uppercase tracking-[0.25em] opacity-80">{data.kicker}</span>
+               <h2 className="font-serif text-3xl md:text-4xl mt-1 mb-2">{data.title}</h2>
+               <p className="opacity-90 max-w-2xl">{data.text}</p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+               <Link to={data.to} className="bg-white text-kimezu-title hover:bg-kimezu-bg text-xs font-bold uppercase tracking-widest py-3 px-6 transition-colors">
+                  {data.cta}
+               </Link>
+               <Link to="/regalos" className="border border-white/70 hover:bg-white/10 text-xs font-bold uppercase tracking-widest py-3 px-6 transition-colors">
+                  Regalos por presupuesto
+               </Link>
+            </div>
+         </div>
+      </section>
+   );
+};
 
 export const Home: React.FC = () => {
    const { products, getAssetUrl } = useProducts();
+
+   useSeo({
+      title: 'Kimezu Creaciones | Velas artesanales hechas a mano en Cartago',
+      description: 'Velas artesanales y decorativas hechas a mano en Cartago, Valle: figuras aromáticas de mango y maracuyá para regalar, decorar y acompañar momentos únicos. Pedidos por WhatsApp y envíos en Colombia.',
+      path: '/',
+   });
 
    // Get only 4 bestsellers or fallback to first 4
    const featuredProducts = products.filter(p => p.bestseller).slice(0, 4);
@@ -17,6 +54,7 @@ export const Home: React.FC = () => {
 
    return (
       <main className="bg-kimezu-bg">
+         <SeasonHighlight />
          {/* Hero Section */}
          {/* DESKTOP CHANGE: Reduced height to lg:h-[60vh] and min-h to 500px to allow compact view */}
          <section className="relative w-full h-auto lg:h-[60vh] min-h-[500px] flex flex-col lg:flex-row bg-kimezu-bg">

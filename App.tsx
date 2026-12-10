@@ -19,6 +19,11 @@ import { Checkout } from './pages/Checkout';
 import { OrderSuccess } from './pages/OrderSuccess';
 import { OrderFailed } from './pages/OrderFailed';
 import { AdminDashboard } from './pages/AdminDashboard';
+import { Seasonal } from './pages/Seasonal';
+import { Gifts } from './pages/Gifts';
+import { FAQ } from './pages/FAQ';
+import { MothersDay } from './pages/MothersDay';
+import { SeasonBanner } from './components/SeasonBanner';
 import { CartProvider } from './context/CartContext';
 import { ProductProvider } from './context/ProductContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -54,6 +59,7 @@ const App: React.FC = () => {
             <div className="flex flex-col min-h-screen font-sans bg-kimezu-bg text-kimezu-text">
               <Marquee />
               <Header />
+              <SeasonBanner />
               <CartDrawer />
               <main className="flex-grow">
                 <Routes>
@@ -70,6 +76,11 @@ const App: React.FC = () => {
                   <Route path="/order-success" element={<OrderSuccess />} />
                   <Route path="/order-failed" element={<OrderFailed />} />
                   <Route path="/product/:id" element={<ProductDetails />} />
+                  <Route path="/navidad" element={<Seasonal focus="navidad" />} />
+                  <Route path="/ano-nuevo" element={<Seasonal focus="ano-nuevo" />} />
+                  <Route path="/regalos" element={<Gifts />} />
+                  <Route path="/faq" element={<FAQ />} />
+                  <Route path="/dia-de-la-madre" element={<MothersDay />} />
                   <Route
                     path="/admin"
                     element={

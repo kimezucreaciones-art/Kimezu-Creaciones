@@ -7,6 +7,8 @@ import { formatCOP } from '../utils/currency';
 import { supabase } from '../services/supabase';
 import { Review } from '../types';
 import { Button } from '../components/Button';
+import { useSeo } from '../utils/useSeo';
+import { SITE_NAME, SITE_URL, waLink } from '../utils/site';
 import {
   Star,
   Minus,
@@ -115,16 +117,61 @@ export const ProductDetails: React.FC = () => {
     }
   };
 
-  if (!product) {
-    return <div className="pt-32 text-center">Producto no encontrado</div>;
-  }
-
   // Calculate Average Rating
+  // (Debe ir antes del "return" de producto no encontrado: si no, React falla al cargar
+  // el producto después de los datos de Supabase porque cambia el número de hooks.)
   const averageRating = useMemo(() => {
     if (reviews.length === 0) return 0;
     const total = reviews.reduce((acc, r) => acc + r.rating, 0);
     return (total / reviews.length).toFixed(1);
   }, [reviews]);
+
+  // SEO + datos estructurados schema.org/Product
+  useSeo({
+    title: product ? `${product.name} – vela artesanal` : 'Vela artesanal',
+    description: product
+      ? `${product.description || product.name}. ${formatCOP(product.price)}. Vela artesanal hecha a mano en Cartago, Valle. Pídela por WhatsApp o en la tienda.`
+      : 'Velas artesanales hechas a mano en Cartago, Valle.',
+    path: `/product/${id ?? ''}`,
+    image: product?.images?.[0],
+    type: 'product',
+    noindex: !product && products.length > 0,
+    jsonLd: product
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: product.name,
+          description: product.longDescription || product.description,
+          image: product.images,
+          sku: product.id,
+          category: product.category,
+          brand: { '@type': 'Brand', name: SITE_NAME },
+          ...(product.specs?.weight ? { weight: product.specs.weight } : {}),
+          offers: {
+            '@type': 'Offer',
+            price: product.price,
+            priceCurrency: 'COP',
+            availability: 'https://schema.org/InStock',
+            itemCondition: 'https://schema.org/NewCondition',
+            url: `${SITE_URL}/#/product/${product.id}`,
+            seller: { '@type': 'Organization', name: SITE_NAME },
+          },
+          ...(reviews.length > 0
+            ? {
+                aggregateRating: {
+                  '@type': 'AggregateRating',
+                  ratingValue: Number(averageRating),
+                  reviewCount: reviews.length,
+                },
+              }
+            : {}),
+        }
+      : null,
+  });
+
+  if (!product) {
+    return <div className="pt-32 text-center">{products.length === 0 ? 'Cargando…' : 'Producto no encontrado'}</div>;
+  }
 
   const handleAddToCart = () => {
     for (let i = 0; i < quantity; i++) {
@@ -312,6 +359,14 @@ export const ProductDetails: React.FC = () => {
                 <ShoppingBag size={20} className="mr-2" /> Agregar al Carrito - {formatCOP(product.price * quantity)}
               </Button>
             </div>
+            <a
+              href={waLink(`Hola Kimezu 👋 Quiero ${quantity > 1 ? `${quantity} velas` : 'la vela'} ${product.name} (${formatCOP(product.price)}). ¿Está disponible?`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center justify-center gap-2 border border-[#25D366] text-[#128C4A] hover:bg-[#25D366] hover:text-white text-xs font-bold uppercase tracking-widest py-3 px-4 transition-colors"
+            >
+              Prefiero pedirla por WhatsApp
+            </a>
           </div>
         </div>
 

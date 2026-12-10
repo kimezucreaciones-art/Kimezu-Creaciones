@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSeo } from '../utils/useSeo';
 import { supabase } from '../services/supabase';
 import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '../components/Button';
@@ -6,6 +7,7 @@ import { Lock, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export const Login: React.FC = () => {
+  useSeo({ title: 'Iniciar sesión', description: 'Ingresa a tu cuenta de Kimezu Creaciones.', path: '/login', noindex: true });
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);

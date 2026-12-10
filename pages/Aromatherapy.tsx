@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSeo } from '../utils/useSeo';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { SectionSeparator } from '../components/SectionSeparator';
@@ -6,6 +7,7 @@ import { Wind, Moon, Sun, ArrowRight, Heart, Droplets, Clock, Smartphone, Coffee
 import { useProducts } from '../context/ProductContext';
 
 export const Aromatherapy: React.FC = () => {
+  useSeo({ title: 'Aromas', description: 'Los aromas de las velas Kimezu.', path: '/aromatherapy', noindex: true });
    const { getAssetUrl } = useProducts();
 
    return (

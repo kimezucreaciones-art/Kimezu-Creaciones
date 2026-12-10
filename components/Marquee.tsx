@@ -1,20 +1,25 @@
 import React from 'react';
+import { currentSeason } from '../utils/site';
 
 interface MarqueeProps {
   className?: string;
 }
 
+const SEASON_ITEMS: Record<string, string[]> = {
+  navidad: ["COMBOS DE NAVIDAD DESDE $30.000", "PEDIDOS EN CARTAGO HASTA EL 21 DE DICIEMBRE"],
+  'ano-nuevo': ["VELAS DE AÑO NUEVO POR COLOR", "PEDIDOS HASTA EL 29 DE DICIEMBRE"],
+  'dia-madre': ["PREVENTA DÍA DE LA MADRE", "SEPARA EL REGALO DE MAMÁ"],
+};
+
 export const Marquee: React.FC<MarqueeProps> = ({ className = '' }) => {
-  const items = [
+  const season = currentSeason();
+  const base = [
+    ...(season ? SEASON_ITEMS[season] : []),
     "ENVÍO GRATIS EN PEDIDOS SUPERIORES A $200.000",
     "HECHO A MANO CON AMOR",
     "DISEÑOS ÚNICOS PARA REGALAR",
-    "ESENCIAS PREMIUM",
-    "ENVÍO GRATIS EN PEDIDOS SUPERIORES A $200.000",
-    "HECHO A MANO CON AMOR",
-    "DISEÑOS ÚNICOS PARA REGALAR",
-    "ESENCIAS PREMIUM",
   ];
+  const items = [...base, ...base];
 
   return (
     <div className={`relative z-40 flex flex-col ${className}`}>
