@@ -54,7 +54,7 @@ export const Home: React.FC = () => {
                      </span>
                   </h1>
                   <p className="text-kimezu-text text-base md:text-lg mb-6 md:mb-8 leading-relaxed mx-auto lg:mx-0">
-                     Velas de soja vertidas a mano que convierten tu hogar en un santuario. Diseñadas para pausar el tiempo y despertar los sentidos.
+                     Velas artesanales vertidas a mano que convierten tu hogar en un santuario. Diseñadas para pausar el tiempo y despertar los sentidos.
                   </p>
 
                   {/* MOBILE FIX: Added 'items-center' to ensure buttons are centered in flex-col on mobile */}
@@ -107,7 +107,7 @@ export const Home: React.FC = () => {
                   <span className="text-kimezu-pink text-xs font-bold uppercase tracking-widest mb-3 block">¿Por qué Kimezu?</span>
                   <h2 className="font-serif text-4xl md:text-5xl text-kimezu-title">Calidad que se Siente</h2>
                   <p className="text-kimezu-text mt-4 max-w-2xl mx-auto text-lg">
-                     Hemos perfeccionado el arte de la cerería para ofrecerte un producto seguro, duradero y respetuoso con el medio ambiente.
+                     Cuidamos cada detalle de la cerería para ofrecerte piezas bonitas, aromáticas y hechas con dedicación.
                   </p>
                </div>
 
@@ -117,9 +117,9 @@ export const Home: React.FC = () => {
                      <div className="w-14 h-14 bg-kimezu-green/10 rounded-full flex items-center justify-center mb-6 text-kimezu-green group-hover:bg-kimezu-green group-hover:text-white transition-colors">
                         <Leaf size={28} />
                      </div>
-                     <h3 className="font-serif text-xl text-kimezu-title mb-3">100% Cera de Soja</h3>
+                     <h3 className="font-serif text-xl text-kimezu-title mb-3">Hechas en Molde</h3>
                      <p className="text-sm text-kimezu-text leading-relaxed">
-                        Origen vegetal y renovable. A diferencia de la parafina, no emite toxinas al quemarse y dura hasta un 50% más.
+                        Cada figura se vierte a mano en cera de molde y se termina con detalle para que sea una pieza decorativa única.
                      </p>
                   </div>
 
@@ -128,9 +128,9 @@ export const Home: React.FC = () => {
                      <div className="w-14 h-14 bg-kimezu-pink/10 rounded-full flex items-center justify-center mb-6 text-kimezu-pink group-hover:bg-kimezu-pink group-hover:text-white transition-colors">
                         <ShieldCheck size={28} />
                      </div>
-                     <h3 className="font-serif text-xl text-kimezu-title mb-3">Aromas Seguros</h3>
+                     <h3 className="font-serif text-xl text-kimezu-title mb-3">Aromas Frutales</h3>
                      <p className="text-sm text-kimezu-text leading-relaxed">
-                        Utilizamos aceites esenciales y fragancias premium libres de ftalatos y parabenos. Seguros para ti y tus mascotas.
+                        Fragancias suaves como mango y maracuyá que perfuman el ambiente sin saturar, incluso antes de encender la vela.
                      </p>
                   </div>
 
@@ -139,9 +139,9 @@ export const Home: React.FC = () => {
                      <div className="w-14 h-14 bg-kimezu-primary/10 rounded-full flex items-center justify-center mb-6 text-kimezu-primary group-hover:bg-kimezu-primary group-hover:text-white transition-colors">
                         <Flame size={28} />
                      </div>
-                     <h3 className="font-serif text-xl text-kimezu-title mb-3">Mecha Ecológica</h3>
+                     <h3 className="font-serif text-xl text-kimezu-title mb-3">Pabilo Encerado</h3>
                      <p className="text-sm text-kimezu-text leading-relaxed">
-                        Pabilos de algodón trenzado o madera certificada que garantizan un quemado limpio, uniforme y sin humo negro.
+                        Elegimos el pabilo según el tamaño de cada vela para un encendido parejo. Enciéndela siempre bajo supervisión.
                      </p>
                   </div>
 
@@ -235,13 +235,13 @@ export const Home: React.FC = () => {
                         <SectionSeparator icon="flower" className="justify-center md:justify-start mb-6" />
                         <h2 className="font-serif text-4xl md:text-5xl text-kimezu-title mb-6">Artesanía Pura</h2>
                         <p className="text-kimezu-text text-lg leading-relaxed mb-8">
-                           Cada vela es un proceso lento y deliberado. Utilizamos cera de soja 100% biodegradable y pabilos de algodón sin plomo. Sin atajos, sin plásticos, solo ingredientes que respetan tu hogar y el planeta.
+                           Cada vela es un proceso lento y deliberado: la vertemos a mano en molde, la perfumamos y la terminamos con detalle. Creaciones con estética, aroma y simbolismo, pensadas para regalar, decorar y acompañar momentos únicos.
                         </p>
 
                         <div className="grid grid-cols-2 gap-8 mb-8 border-t border-kimezu-bg pt-8">
                            <div>
                               <Leaf className="text-kimezu-green mb-3 mx-auto md:mx-0" size={24} />
-                              <h4 className="font-bold text-kimezu-title text-sm uppercase">Eco-Friendly</h4>
+                              <h4 className="font-bold text-kimezu-title text-sm uppercase">Para Regalar</h4>
                            </div>
                            <div>
                               <Sparkles className="text-kimezu-pink mb-3 mx-auto md:mx-0" size={24} />
