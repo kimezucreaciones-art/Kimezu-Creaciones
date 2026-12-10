@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSeo } from '../utils/useSeo';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { Smartphone, Landmark, Upload, CheckCircle, Ticket, X } from 'lucide-react';
@@ -11,6 +12,7 @@ import { supabase } from '../services/supabase';
 type PaymentMethod = 'nequi' | 'bancolombia';
 
 export const Checkout: React.FC = () => {
+  useSeo({ title: 'Finalizar compra', description: 'Finaliza tu pedido en Kimezu Creaciones.', path: '/checkout', noindex: true });
   const navigate = useNavigate();
   const { clearCart, items, cartTotal } = useCart();
   const { user } = useAuth();

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSeo } from '../utils/useSeo';
 import { Button } from '../components/Button';
 import { SectionSeparator } from '../components/SectionSeparator';
 import { Product } from '../types';
@@ -8,6 +9,7 @@ import { useCart } from '../context/CartContext';
 import { useProducts } from '../context/ProductContext'; // Import Context
 
 export const Bundles: React.FC = () => {
+  useSeo({ title: 'Arma tu combo de velas', description: 'Arma tu propio combo de velas artesanales Kimezu y obtén descuento por cantidad. Ideal para regalar.', path: '/bundles' });
   const [bundleItems, setBundleItems] = useState<Product[]>([]);
   const { addToCart } = useCart();
   const { products, packs } = useProducts(); // Get packs from context

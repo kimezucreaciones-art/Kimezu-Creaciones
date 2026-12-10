@@ -1,5 +1,6 @@
 import React from 'react';
 import { Facebook, Instagram } from 'lucide-react';
+import { WHATSAPP_DISPLAY, waLink } from '../utils/site';
 
 // TikTok Icon Component (consistent with Header)
 const TikTokIcon = ({ size = 20, className = "" }) => (
@@ -63,10 +64,11 @@ export const Footer: React.FC = () => {
           <div className="hidden md:block">
             <h4 className="font-serif text-white text-lg mb-6">Explorar</h4>
             <ul className="space-y-3 text-sm text-stone-300">
-              <li><a href="#" className="hover:text-kimezu-primary transition-colors">Tienda</a></li>
-              <li><a href="#" className="hover:text-kimezu-primary transition-colors">Nuestra Historia</a></li>
-              <li><a href="#" className="hover:text-kimezu-primary transition-colors">Blog</a></li>
-              <li><a href="#" className="hover:text-kimezu-primary transition-colors">Contacto</a></li>
+              <li><a href="#/shop" className="hover:text-kimezu-primary transition-colors">Tienda</a></li>
+              <li><a href="#/regalos" className="hover:text-kimezu-primary transition-colors">Regalos por presupuesto</a></li>
+              <li><a href="#/navidad" className="hover:text-kimezu-primary transition-colors">Navidad y Año Nuevo</a></li>
+              <li><a href="#/about" className="hover:text-kimezu-primary transition-colors">Nuestra Historia</a></li>
+              <li><a href={waLink('Hola Kimezu 👋 Tengo una pregunta.')} target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors">Contacto (WhatsApp {WHATSAPP_DISPLAY})</a></li>
             </ul>
           </div>
 
@@ -74,7 +76,7 @@ export const Footer: React.FC = () => {
           <div className="hidden md:block">
             <h4 className="font-serif text-white text-lg mb-6">Ayuda</h4>
             <ul className="space-y-3 text-sm text-stone-300">
-              <li><a href="#" className="hover:text-kimezu-primary transition-colors">FAQ</a></li>
+              <li><a href="#/faq" className="hover:text-kimezu-primary transition-colors">Preguntas frecuentes</a></li>
               <li><a href="#" className="hover:text-kimezu-primary transition-colors">Envíos y Devoluciones</a></li>
               <li><a href="#" className="hover:text-kimezu-primary transition-colors">Términos y Condiciones</a></li>
               <li><a href="#" className="hover:text-kimezu-primary transition-colors">Política de Privacidad</a></li>

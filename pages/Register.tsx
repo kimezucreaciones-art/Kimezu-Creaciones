@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
+import { useSeo } from '../utils/useSeo';
 import { supabase } from '../services/supabase';
 import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { Lock, Mail, User } from 'lucide-react';
 
 export const Register: React.FC = () => {
+  useSeo({ title: 'Crear cuenta', description: 'Crea tu cuenta en Kimezu Creaciones.', path: '/register', noindex: true });
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

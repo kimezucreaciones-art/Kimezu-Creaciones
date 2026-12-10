@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSeo } from '../utils/useSeo';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../services/supabase';
@@ -20,6 +21,7 @@ interface ProfileData {
 }
 
 export const Profile: React.FC = () => {
+  useSeo({ title: 'Mi cuenta', description: 'Tu cuenta en Kimezu Creaciones.', path: '/profile', noindex: true });
   const { session, user, signOut } = useAuth();
   const navigate = useNavigate();
 

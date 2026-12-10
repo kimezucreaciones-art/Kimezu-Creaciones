@@ -1,10 +1,12 @@
 import React from 'react';
+import { useSeo } from '../utils/useSeo';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { CheckCircle, Package } from 'lucide-react';
 import { GiftBag } from '../components/GiftBag';
 
 export const OrderSuccess: React.FC = () => {
+  useSeo({ title: 'Pedido recibido', description: 'Gracias por tu pedido.', path: '/order-success', noindex: true });
   const [searchParams] = useSearchParams();
   // Get the REAL order ID from URL, or fallback to a demo one (but GiftBag will check DB if valid)
   const orderId = searchParams.get('orderId') || `DEMO-${Math.floor(Math.random() * 10000)}`;

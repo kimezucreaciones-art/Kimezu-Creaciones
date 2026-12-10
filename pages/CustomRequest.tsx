@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
+import { useSeo } from '../utils/useSeo';
 import { Button } from '../components/Button';
 import { SectionSeparator } from '../components/SectionSeparator';
 import { MessageCircle, PenTool, Gift, Star } from 'lucide-react';
 import { useProducts } from '../context/ProductContext';
 
 export const CustomRequest: React.FC = () => {
+  useSeo({ title: 'Pedidos personalizados y recordatorios', description: 'Velas personalizadas y recordatorios para bodas, baby shower, comuniones y empresas: color, aroma, tarjeta y empaque a tu gusto.', path: '/custom-request' });
    const { getAssetUrl } = useProducts();
    const [formData, setFormData] = useState({
       name: '',

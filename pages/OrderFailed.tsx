@@ -1,9 +1,11 @@
 import React from 'react';
+import { useSeo } from '../utils/useSeo';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { XCircle, HelpCircle } from 'lucide-react';
 
 export const OrderFailed: React.FC = () => {
+  useSeo({ title: 'Pedido no completado', description: 'No se pudo completar el pedido.', path: '/order-failed', noindex: true });
   return (
     <div className="pt-20 md:pt-32 pb-24 min-h-screen bg-kimezu-bg flex items-center justify-center px-4">
       <div className="max-w-lg w-full text-center">

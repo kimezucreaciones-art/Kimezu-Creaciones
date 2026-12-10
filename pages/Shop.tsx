@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { useSeo } from '../utils/useSeo';
 import { useSearchParams } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
 import { SectionSeparator } from '../components/SectionSeparator';
@@ -6,6 +7,7 @@ import { Button } from '../components/Button';
 import { useProducts } from '../context/ProductContext'; // Import Context
 
 export const Shop: React.FC = () => {
+  useSeo({ title: 'Tienda de velas artesanales', description: 'Todas las velas artesanales de Kimezu: perritos, gatitos, llamita y ternerito con aroma a mango o maracuyá. Hechas a mano en Cartago, Valle, con envíos en Colombia.', path: '/shop' });
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get('q');
   const categoryFilter = searchParams.get('category');

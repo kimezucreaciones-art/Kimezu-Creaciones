@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { useSeo } from '../utils/useSeo';
 import { useProducts } from '../context/ProductContext';
 import { Product, Pack } from '../types';
 import { Button } from '../components/Button';
@@ -37,6 +38,7 @@ const EMPTY_PACK: Pack = {
 };
 
 export const AdminDashboard: React.FC = () => {
+  useSeo({ title: 'Panel', description: 'Panel de administración.', path: '/admin', noindex: true });
   const {
     products, addProduct, updateProduct, deleteProduct,
     packs, addPack, updatePack, deletePack,

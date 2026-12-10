@@ -104,7 +104,7 @@ export const Header: React.FC = () => {
             </div>
 
             {/* Desktop Nav - Left (Only visible on Large screens) */}
-            <div className="hidden lg:flex w-1/3 justify-start space-x-10">
+            <div className="hidden lg:flex w-1/3 justify-start space-x-5 xl:space-x-8">
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.path}
