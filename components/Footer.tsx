@@ -1,5 +1,5 @@
 import React from 'react';
-import { Facebook, Instagram } from 'lucide-react';
+import { Facebook, Instagram, Send } from 'lucide-react';
 import { WHATSAPP_DISPLAY, waLink } from '../utils/site';
 
 // TikTok Icon Component (consistent with Header)
@@ -56,7 +56,8 @@ export const Footer: React.FC = () => {
               <a href="https://www.instagram.com/kimezu.co" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><Instagram size={20} /></a>
               <a href="https://www.facebook.com/kimezuco" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><Facebook size={20} /></a>
               <a href="https://www.tiktok.com/@kimezu.co" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><TikTokIcon size={20} /></a>
-              <a href="https://x.com/kimezucreacion" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><XIcon size={18} /></a>
+              <a href="https://x.com/kimezuCo" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><XIcon size={18} /></a>
+              <a href="https://t.me/Kimezuco" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="hover:text-kimezu-primary transition-colors"><Send size={20} /></a>
             </div>
           </div>
 
