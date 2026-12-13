@@ -33,10 +33,9 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (user) {
       fetchRemoteCart();
     } else {
-      const saved = localStorage.getItem('kimezu_cart');
-      if (saved) setItems(JSON.parse(saved));
+      setItems(readGuestCart());
     }
-  }, [user]);
+  }, [user?.id]); // por id: Supabase avisa la sesión varias veces y cada recarga pisaba la anterior
 
   // Save to LocalStorage whenever items change (as backup / guest mode)
   useEffect(() => {
@@ -45,8 +44,19 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   }, [items, user]);
 
+  const readGuestCart = (): CartItem[] => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('kimezu_cart') || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  };
+
   const fetchRemoteCart = async () => {
     if (!user) return;
+    // Lo que el cliente agregó antes de iniciar sesión: se une a su carrito guardado
+    const guestItems = readGuestCart();
     const { data, error } = await supabase
       .from('cart_items')
       .select('*, product:products(*)') // Join with products
@@ -81,7 +91,31 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         };
       }).filter(Boolean); // Remove nulls
 
-      setItems(cloudItems);
+      const merged = [...cloudItems];
+      const toInsert: CartItem[] = [];
+      const toUpdate: CartItem[] = [];
+      guestItems.forEach(guest => {
+        const idx = merged.findIndex(i => i.id === guest.id);
+        if (idx < 0) {
+          merged.push(guest);
+          toInsert.push(guest);
+        } else if (guest.quantity > merged[idx].quantity) {
+          merged[idx] = { ...merged[idx], quantity: guest.quantity };
+          toUpdate.push(merged[idx]);
+        }
+      });
+      setItems(merged);
+      localStorage.removeItem('kimezu_cart');
+
+      for (const item of toInsert) {
+        const { error: insertError } = await supabase.from('cart_items')
+          .insert({ user_id: user.id, product_id: item.id, quantity: item.quantity });
+        if (insertError) console.error('Error saving guest cart:', insertError);
+      }
+      for (const item of toUpdate) {
+        await supabase.from('cart_items').update({ quantity: item.quantity })
+          .eq('user_id', user.id).eq('product_id', item.id);
+      }
     }
   };
 
