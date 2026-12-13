@@ -43,7 +43,7 @@ export const Home: React.FC = () => {
    const { products, getAssetUrl } = useProducts();
 
    useSeo({
-      title: 'Kimezu Creaciones | Velas artesanales hechas a mano en Cartago',
+      title: 'Kimezu | Velas artesanales hechas a mano en Cartago',
       description: 'Velas artesanales y decorativas hechas a mano en Cartago, Valle: figuras aromáticas de mango y maracuyá para regalar, decorar y acompañar momentos únicos. Pedidos por WhatsApp y envíos en Colombia.',
       path: '/',
    });

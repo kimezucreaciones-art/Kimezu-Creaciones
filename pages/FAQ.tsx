@@ -25,7 +25,7 @@ const FAQ_DATA = [
 ];
 
 export const FAQ: React.FC = () => {
-  useSeo({ title: 'Preguntas frecuentes', description: 'Envíos en Colombia, duración de las velas, cuidados y formas de pago de Kimezu Creaciones.', path: '/faq' });
+  useSeo({ title: 'Preguntas frecuentes', description: 'Envíos en Colombia, duración de las velas, cuidados y formas de pago de Kimezu.', path: '/faq' });
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleFAQ = (index: number) => {

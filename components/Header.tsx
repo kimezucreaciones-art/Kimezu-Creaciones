@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ShoppingBag, Search, User, Menu, X, Instagram, Facebook, Crown } from 'lucide-react';
+import { ShoppingBag, Search, User, Menu, X, Instagram, Facebook, Crown, Send } from 'lucide-react';
 import { NAV_ITEMS } from '../types';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -126,7 +126,7 @@ export const Header: React.FC = () => {
                   </span>
                   <span className="w-full h-[1px] bg-kimezu-title/20 mt-1 mb-1 scale-x-50 group-hover:scale-x-100 transition-transform duration-500"></span>
                   <span className={`text-[0.5rem] md:text-[0.6rem] uppercase tracking-[0.4em] text-kimezu-text`}>
-                    Creaciones
+                    Velas y cerámica
                   </span>
                 </div>
               </Link>
@@ -259,18 +259,21 @@ export const Header: React.FC = () => {
 
         <div className="p-8 text-center bg-kimezu-card/20">
           <p className="text-xs text-kimezu-text uppercase tracking-widest mb-4">Síguenos</p>
-          <div className="flex justify-center space-x-8 text-kimezu-title">
-            <a href="https://www.instagram.com/kimezucreaciones" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary hover:scale-110 transition-all">
+          <div className="flex justify-center space-x-6 text-kimezu-title">
+            <a href="https://www.instagram.com/kimezu.co" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary hover:scale-110 transition-all">
               <Instagram size={28} />
             </a>
-            <a href="https://www.facebook.com/creacioneskimezu" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary hover:scale-110 transition-all">
+            <a href="https://www.facebook.com/kimezuco" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary hover:scale-110 transition-all">
               <Facebook size={28} />
             </a>
-            <a href="https://www.tiktok.com/@kimezucreaciones" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary hover:scale-110 transition-all">
+            <a href="https://www.tiktok.com/@kimezu.co" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary hover:scale-110 transition-all">
               <TikTokIcon size={28} />
             </a>
-            <a href="https://x.com/kimezucreacion" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary hover:scale-110 transition-all">
+            <a href="https://x.com/kimezuCo" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary hover:scale-110 transition-all">
               <XIcon size={26} />
+            </a>
+            <a href="https://t.me/Kimezuco" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="hover:text-kimezu-primary hover:scale-110 transition-all">
+              <Send size={28} />
             </a>
           </div>
         </div>

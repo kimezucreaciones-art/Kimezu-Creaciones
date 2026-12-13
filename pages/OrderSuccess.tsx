@@ -20,12 +20,12 @@ export const OrderSuccess: React.FC = () => {
 
         <h1 className="font-serif text-4xl md:text-5xl text-kimezu-title mb-4">¡Gracias por tu compra!</h1>
         <p className="text-kimezu-text text-lg mb-8">
-          Tu pedido <span className="font-bold font-mono text-kimezu-title">#{orderId.slice(0, 8)}</span> ha sido procesado exitosamente.
+          Tu pedido <span className="font-bold font-mono text-kimezu-title">#{orderId.slice(0, 8)}</span> fue recibido.
         </p>
 
         <div className="bg-white p-6 border border-kimezu-card mb-8 text-left shadow-sm">
           <h3 className="font-bold text-kimezu-title uppercase tracking-widest text-xs mb-4">Detalles de envío</h3>
-          <p className="text-kimezu-text text-sm">Te hemos enviado un correo de confirmación con los detalles. Tu pedido llegará a tu dirección en Medellín (Antioquia) en los próximos 2-4 días hábiles.</p>
+          <p className="text-kimezu-text text-sm">Vamos a revisar tu comprobante de pago y a confirmarte la entrega por WhatsApp. Si tienes dudas, escríbenos al 321 390 5177.</p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">

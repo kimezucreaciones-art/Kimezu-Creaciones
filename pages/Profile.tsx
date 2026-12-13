@@ -21,7 +21,7 @@ interface ProfileData {
 }
 
 export const Profile: React.FC = () => {
-  useSeo({ title: 'Mi cuenta', description: 'Tu cuenta en Kimezu Creaciones.', path: '/profile', noindex: true });
+  useSeo({ title: 'Mi cuenta', description: 'Tu cuenta en Kimezu.', path: '/profile', noindex: true });
   const { session, user, signOut } = useAuth();
   const navigate = useNavigate();
 

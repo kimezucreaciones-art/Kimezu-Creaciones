@@ -130,7 +130,7 @@ export const MothersDay: React.FC = () => {
                 </label>
                 <label className="flex gap-3 items-start text-xs text-kimezu-text">
                   <input type="checkbox" checked={form.acepta} onChange={e => setForm({ ...form, acepta: e.target.checked })} className="mt-0.5" />
-                  <span>Autorizo a Kimezu Creaciones a escribirme por WhatsApp sobre la preventa del Día de la Madre. Mis datos no se comparten con nadie y puedo pedir que los borren en cualquier momento (Ley 1581 de 2012).</span>
+                  <span>Autorizo a Kimezu a escribirme por WhatsApp sobre la preventa del Día de la Madre. Mis datos no se comparten con nadie y puedo pedir que los borren en cualquier momento (Ley 1581 de 2012).</span>
                 </label>
                 {error && <p className="text-sm text-red-700">{error}</p>}
                 <button type="submit" disabled={status === 'sending'}
