@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from '../components/Button';
 import { ProductCard } from '../components/ProductCard';
 import { SectionSeparator } from '../components/SectionSeparator';
+import { AlliedBrands } from '../components/AlliedBrands';
 import { Product } from '../types';
 import { ArrowRight, Star, Leaf, Sparkles, Gift, ShieldCheck, Flame, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -294,6 +295,8 @@ export const Home: React.FC = () => {
                </div>
             </div>
          </section>
+
+         <AlliedBrands />
       </main>
    );
 };
