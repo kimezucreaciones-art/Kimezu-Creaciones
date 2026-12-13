@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import { useProducts } from '../context/ProductContext';
 
 export const About: React.FC = () => {
-  useSeo({ title: 'Nuestra historia', description: 'Kimezu Creaciones hace a mano velas decorativas y detalles en Cartago, Valle: estética, aroma y simbolismo para regalar y decorar.', path: '/about' });
+  useSeo({ title: 'Nuestra historia', description: 'Kimezu hace a mano velas decorativas y detalles en Cartago, Valle: estética, aroma y simbolismo para regalar y decorar.', path: '/about' });
   const { getAssetUrl } = useProducts();
 
   return (

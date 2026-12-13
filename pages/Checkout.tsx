@@ -12,7 +12,7 @@ import { supabase } from '../services/supabase';
 type PaymentMethod = 'nequi' | 'bancolombia';
 
 export const Checkout: React.FC = () => {
-  useSeo({ title: 'Finalizar compra', description: 'Finaliza tu pedido en Kimezu Creaciones.', path: '/checkout', noindex: true });
+  useSeo({ title: 'Finalizar compra', description: 'Finaliza tu pedido en Kimezu.', path: '/checkout', noindex: true });
   const navigate = useNavigate();
   const { clearCart, items, cartTotal } = useCart();
   const { user } = useAuth();

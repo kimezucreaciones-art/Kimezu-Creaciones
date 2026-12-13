@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from './site';
 
 interface SeoOptions {
-  /** Título de la pestaña y de la vista previa al compartir. Se le agrega " | Kimezu Creaciones". */
+  /** Título de la pestaña y de la vista previa al compartir. Se le agrega " | Kimezu". */
   title: string;
   description: string;
   /** Ruta dentro de la tienda, por ejemplo "/navidad" o "/product/123". */

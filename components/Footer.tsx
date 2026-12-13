@@ -46,16 +46,16 @@ export const Footer: React.FC = () => {
                 KIMEZU
               </span>
               <span className="text-[0.6rem] uppercase tracking-[0.3em] text-kimezu-primary">
-                Creaciones
+                Velas y cerámica
               </span>
             </div>
             <p className="text-stone-300 text-sm leading-relaxed mb-6 max-w-xs mx-auto md:mx-0">
               Velas artesanales y detalles hechos a mano que combinan estética, aroma y simbolismo para crear ambientes cálidos, especiales y llenos de significado.
             </p>
             <div className="flex space-x-4 justify-center md:justify-start items-center">
-              <a href="https://www.instagram.com/kimezucreaciones" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><Instagram size={20} /></a>
-              <a href="https://www.facebook.com/creacioneskimezu" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><Facebook size={20} /></a>
-              <a href="https://www.tiktok.com/@kimezucreaciones" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><TikTokIcon size={20} /></a>
+              <a href="https://www.instagram.com/kimezu.co" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><Instagram size={20} /></a>
+              <a href="https://www.facebook.com/kimezuco" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><Facebook size={20} /></a>
+              <a href="https://www.tiktok.com/@kimezu.co" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><TikTokIcon size={20} /></a>
               <a href="https://x.com/kimezucreacion" target="_blank" rel="noopener noreferrer" className="hover:text-kimezu-primary transition-colors"><XIcon size={18} /></a>
             </div>
           </div>
@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-stone-400 uppercase tracking-wider">
-          <p className="text-center md:text-left">&copy; {new Date().getFullYear()} Kimezu Creaciones. Todos los derechos reservados.</p>
+          <p className="text-center md:text-left">&copy; {new Date().getFullYear()} Kimezu. Todos los derechos reservados.</p>
           <div className="mt-4 md:mt-0 space-x-4 flex flex-wrap justify-center gap-y-2">
             <span>Visa</span>
             <span>Mastercard</span>

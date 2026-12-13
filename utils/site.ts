@@ -4,7 +4,7 @@
 // vienen de la tabla `products` de Supabase (se editan en el panel de admin).
 
 export const SITE_URL = 'https://kimezu.co';
-export const SITE_NAME = 'Kimezu Creaciones';
+export const SITE_NAME = 'Kimezu';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-kimezu.png`;
 
 export const WHATSAPP_NUMBER = '573213905177';
@@ -78,8 +78,8 @@ export const COMBOS_NAVIDAD: SeasonCombo[] = [
 ];
 
 export const ANO_NUEVO = {
-  precioVela: 12000 as number | null,
-  precioTresDeseos: 30000 as number | null,
+  precioVela: 15000 as number | null,
+  precioTresDeseos: 45000 as number | null,
   colores: [
     { color: 'Amarillo', deseo: 'Abundancia', hex: '#E9BE40' },
     { color: 'Blanco', deseo: 'Paz', hex: '#F4F1EC' },

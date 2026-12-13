@@ -100,7 +100,7 @@ serve(async (req) => {
         </div>
 
         <div style="background-color: #eee; padding: 15px; text-align: center; font-size: 0.8em; color: #666;">
-          Este es un mensaje automático de Kimezu Creaciones.
+          Este es un mensaje automático de Kimezu.
         </div>
       </div>
     `;
@@ -108,7 +108,7 @@ serve(async (req) => {
         // Send email to Admin
         const data = await resend.emails.send({
             from: "Kimezu Orders <onboarding@resend.dev>", // Or your custom domain
-            to: ["kimezucreaciones@gmail.com"], // The admin email provided in git config (or changing to dynamic)
+            to: ["kimezu.co@gmail.com"], // The admin email provided in git config (or changing to dynamic)
             subject: `[Nuevo Pedido] Orden #${orderId.slice(0, 8)} - $${finalTotal.toLocaleString('es-CO')}`,
             html: htmlContent,
         });

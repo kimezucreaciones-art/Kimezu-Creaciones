@@ -53,7 +53,7 @@ export const Seasonal: React.FC<SeasonalProps> = ({ focus = 'navidad' }) => {
             '@type': 'Product',
             name: c.nombre,
             description: c.incluye,
-            brand: { '@type': 'Brand', name: 'Kimezu Creaciones' },
+            brand: { '@type': 'Brand', name: 'Kimezu' },
             offers: {
               '@type': 'Offer',
               price: c.precio,
