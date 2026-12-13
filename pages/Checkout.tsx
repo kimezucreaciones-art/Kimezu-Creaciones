@@ -2,14 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { useSeo } from '../utils/useSeo';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
-import { Smartphone, Landmark, Upload, CheckCircle, Ticket, X } from 'lucide-react';
+import { Smartphone, Upload, CheckCircle, Ticket, X } from 'lucide-react';
 import { formatCOP } from '../utils/currency';
 import nequiQr from '../src/assets/nequi-qr.png';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../services/supabase';
 
-type PaymentMethod = 'nequi' | 'bancolombia';
+// Solo medios de pago con datos reales. Bancolombia se quitó porque mostraba una cuenta de ejemplo.
+type PaymentMethod = 'nequi';
 
 export const Checkout: React.FC = () => {
   useSeo({ title: 'Finalizar compra', description: 'Finaliza tu pedido en Kimezu.', path: '/checkout', noindex: true });
@@ -111,7 +112,15 @@ export const Checkout: React.FC = () => {
             payment_method: method,
             proof_url: publicUrl,
             status: 'pending_verification',
-            shipping_address: user.user_metadata?.address || {}, // Snapshot of address
+            shipping_address: userProfile?.address
+              ? {
+                  name: userProfile.full_name,
+                  phone: userProfile.phone,
+                  address: userProfile.address,
+                  city: userProfile.municipality,
+                  department: userProfile.department,
+                }
+              : user.user_metadata?.address || {}, // Copia de la dirección al momento del pedido
           }
         ])
         .select()
@@ -212,7 +221,7 @@ export const Checkout: React.FC = () => {
                     </div>
 
                     <div className="space-y-2">
-                      <p className="font-bold text-xs uppercase tracking-[0.2em] text-stone-400">O usa la Llave Bre-B:</p>
+                      <p className="font-bold text-xs uppercase tracking-[0.2em] text-stone-400">O usa la Llave Bre-B (desde cualquier banco):</p>
                       <p className="text-4xl font-bold tracking-tight text-[#2a0e42] selection:bg-purple-100">0091159998</p>
                       <p className="text-sm text-stone-500 font-medium mt-2">Ananda Vargas</p>
                     </div>
@@ -240,60 +249,6 @@ export const Checkout: React.FC = () => {
                   </div>
 
                   <div className="flex justify-between items-center border-t border-purple-100 pt-4">
-                    <span className="font-serif text-lg text-kimezu-title font-bold">Total a Pagar:</span>
-                    <span className="text-xl font-bold text-kimezu-primary">{formatCOP(total)}</span>
-                  </div>
-
-                  <Button
-                    fullWidth
-                    onClick={handlePayment}
-                    disabled={loading || !proofFile}
-                    className="mt-4 flex justify-center items-center gap-2"
-                  >
-                    {loading ? 'Verificando...' : !proofFile ? 'Sube el comprobante' : 'Finalizar Pedido'}
-                  </Button>
-                </div>
-              )}
-            </div>
-
-            {/* Bancolombia Option */}
-            <div className={`border ${method === 'bancolombia' ? 'border-kimezu-primary bg-white' : 'border-kimezu-card bg-white/50'} transition-all duration-300 rounded-lg overflow-hidden`}>
-              <label className="flex items-center gap-4 p-4 cursor-pointer">
-                <input type="radio" name="payment" className="accent-kimezu-primary w-5 h-5" checked={method === 'bancolombia'} onChange={() => { setMethod('bancolombia'); setProofFile(null); }} />
-                <div className="p-2 bg-[#FDDA24] rounded text-black"><Landmark size={24} /></div>
-                <span className="font-bold text-black">Bancolombia</span>
-              </label>
-
-              {method === 'bancolombia' && (
-                <div className="p-6 pt-0 border-t border-dashed border-stone-200 mt-2 animate-fade-in-up bg-yellow-50/30">
-                  <div className="bg-yellow-50 p-6 mb-4 rounded-lg text-sm text-yellow-900 border border-yellow-200 text-center">
-                    <p className="font-bold mb-2 uppercase tracking-wide opacity-70">Transferencia a Cuenta Ahorros</p>
-                    <p className="text-3xl font-mono font-bold mb-2">123-456789-00</p>
-                    <p className="text-xs">A nombre de Kimezu Creaciones S.A.S</p>
-                  </div>
-
-                  <div className="space-y-4 mb-6">
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-1">Comprobante de Pago <span className="text-red-500">*</span></label>
-                      <div className={`border-2 border-dashed ${proofFile ? 'border-kimezu-green bg-green-50' : 'border-stone-300 hover:border-kimezu-primary hover:bg-white'} rounded-lg p-6 flex flex-col items-center justify-center text-stone-500 transition-colors cursor-pointer relative`}>
-                        {proofFile ? (
-                          <>
-                            <CheckCircle size={32} className="text-kimezu-green mb-2" />
-                            <span className="text-sm font-bold text-kimezu-green">{proofFile.name}</span>
-                            <span className="text-xs text-stone-400 mt-1">Clic para cambiar</span>
-                          </>
-                        ) : (
-                          <>
-                            <Upload size={32} className="mb-2" />
-                            <span className="text-sm">Subir imagen (JPG, PNG)</span>
-                          </>
-                        )}
-                        <input type="file" className="absolute inset-0 opacity-0 cursor-pointer" accept="image/*" onChange={handleFileChange} />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between items-center border-t border-yellow-200 pt-4">
                     <span className="font-serif text-lg text-kimezu-title font-bold">Total a Pagar:</span>
                     <span className="text-xl font-bold text-kimezu-primary">{formatCOP(total)}</span>
                   </div>
@@ -363,7 +318,7 @@ export const Checkout: React.FC = () => {
                 </div>
 
                 <p className="text-[10px] text-center mt-4 text-stone-400 leading-tight">
-                  Selecciona un método de pago a la izquierda para finalizar tu compra.
+                  Paga con Nequi o la llave Bre-B y sube el comprobante para finalizar tu compra.
                 </p>
               </div>
             </div>

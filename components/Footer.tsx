@@ -103,10 +103,8 @@ export const Footer: React.FC = () => {
         <div className="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-stone-400 uppercase tracking-wider">
           <p className="text-center md:text-left">&copy; {new Date().getFullYear()} Kimezu. Todos los derechos reservados.</p>
           <div className="mt-4 md:mt-0 space-x-4 flex flex-wrap justify-center gap-y-2">
-            <span>Visa</span>
-            <span>Mastercard</span>
             <span className="font-bold text-white/80">Nequi</span>
-            <span className="font-bold text-white/80">Bancolombia</span>
+            <span className="font-bold text-white/80">Llave Bre-B</span>
           </div>
         </div>
       </div>
